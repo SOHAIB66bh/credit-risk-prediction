@@ -1,0 +1,7 @@
+description,person_age,person_income,person_home_ownership,person_emp_length,loan_intent,loan_grade,loan_amnt,loan_int_rate,loan_percent_income,cb_person_default_on_file,cb_person_cred_hist_length
+Stable homeowner small loan,41,85000,MORTGAGE,12,HOMEIMPROVEMENT,A,6000,7.5,0.07,N,14
+Young renter large risky loan,22,24000,RENT,1,PERSONAL,D,12000,15.2,0.50,Y,2
+Missing employment and rate,29,52000,RENT,,EDUCATION,B,9000,,0.17,N,5
+Impossible age and huge income,144,6000000,OWN,2,VENTURE,C,10000,11.5,0.00,N,3
+Unseen home-ownership category,34,60000,LEASE,6,MEDICAL,C,8000,12.9,0.13,N,8
+Medium risk debt consolidation,27,48000,RENT,3,DEBTCONSOLIDATION,C,10000,13.4,0.21,N,4

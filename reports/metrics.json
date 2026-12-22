@@ -1,0 +1,64 @@
+{
+  "audit": {
+    "rows": 32581,
+    "missing": {
+      "person_emp_length": 895,
+      "loan_int_rate": 3116
+    },
+    "duplicate_rows": 165,
+    "age_above_limit": 5,
+    "employment_above_limit": 2,
+    "employment_before_working_age": 2,
+    "income_above_1m": 9
+  },
+  "split": {
+    "train": 25932,
+    "test": 6484,
+    "default_rate_train": 0.2186873361098257,
+    "default_rate_test": 0.21869216533004318
+  },
+  "baseline_cv": {
+    "accuracy": 0.7813126664000475,
+    "recall": 0.0,
+    "roc_auc": 0.5,
+    "pr_auc": 0.21868733359995257,
+    "log_loss": 0.5252415431305117
+  },
+  "test_final": {
+    "roc_auc": 0.9297054619502121,
+    "gini": 0.8594109239004242,
+    "ks": 0.731379082430674,
+    "pr_auc": 0.8847312179173699,
+    "brier": 0.05579916616467252,
+    "log_loss": 0.20538879459708065,
+    "ece": 0.005412858454527636,
+    "auc_95ci": [
+      0.9208630752065929,
+      0.9380475205544394
+    ]
+  },
+  "test_benchmark": {
+    "roc_auc": 0.8922859996982009,
+    "gini": 0.7845719993964018,
+    "ks": 0.6363413380611471,
+    "pr_auc": 0.8043599874309603,
+    "brier": 0.08668649965164432,
+    "log_loss": 0.2933750088008576,
+    "ece": 0.015589325358675795
+  },
+  "selected_model": {
+    "name": "random_forest",
+    "params": {
+      "max_depth": 12,
+      "max_features": 0.5,
+      "min_samples_leaf": 1,
+      "n_estimators": 300
+    }
+  },
+  "thresholds": {
+    "Default 0.5": 0.5,
+    "F1-optimal": 0.39,
+    "Cost-optimal (r=5)": 0.15
+  },
+  "dollar_threshold": 0.31
+}

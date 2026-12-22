@@ -1,0 +1,163 @@
+# Project configuration
+
+seed: 42
+
+paths:
+  raw_data: data/credit_risk_dataset.csv
+  model: models/best_model.pkl
+  metrics: reports/metrics.json
+  figures_dir: reports/figures
+  tables_dir: reports/tables
+
+# Dataset configuration
+data:
+  target: loan_status
+  test_size: 0.2
+  drop_duplicates: true
+
+# Data plausibility rules
+cleaning:
+  max_age: 100
+  max_employment_years: 60
+  min_working_age: 14
+
+# Default preprocessing configuration
+preprocessing:
+  clean: true
+  winsorize: true
+  log: true
+  group_impute: true
+  indicators: true
+  burden_flag: true
+  renter_interaction: true
+  burden_cutoff: 0.30
+  winsor_quantiles: [0.005, 0.995]
+
+# Preprocessing ablation study
+ablation:
+  cv_folds: 5
+
+  models:
+    logistic_regression: {}
+    random_forest:
+      n_estimators: 100
+      max_depth: 12
+      min_samples_leaf: 5
+
+  steps:
+    - name: "0. Baseline (median impute, one-hot, scale)"
+      clean: false
+      winsorize: false
+      log: false
+      group_impute: false
+      indicators: false
+      burden_flag: false
+      renter_interaction: false
+
+    - name: "1. + remove impossible values"
+      clean: true
+
+    - name: "2. + winsorise outliers"
+      winsorize: true
+
+    - name: "3. + log-transform income and amount"
+      log: true
+
+    - name: "4. + impute rate by loan grade"
+      group_impute: true
+
+    - name: "5. + missing-value indicators"
+      indicators: true
+
+    - name: "6. + high-burden step flag"
+      burden_flag: true
+
+    - name: "7. + renter x high-burden interaction"
+      renter_interaction: true
+
+# Model selection and cross-validation
+model_selection:
+  cv_folds: 5
+  scoring: neg_log_loss
+  secondary_scoring: [roc_auc, average_precision]
+  one_std_error_rule: true
+  n_jobs: 2
+
+# Classifier definitions and hyperparameter search spaces
+models:
+
+  logistic_regression:
+    complexity: 1
+    fixed:
+      max_iter: 2000
+    search_space:
+      C: [0.01, 0.1, 1, 10, 100, 1000]
+      class_weight: [null, balanced]
+
+  lda:
+    complexity: 2
+    fixed:
+      solver: lsqr
+    search_space:
+      shrinkage: [null, auto]
+
+  qda:
+    complexity: 3
+    fixed: {}
+    search_space:
+      reg_param: [0.01, 0.1, 0.5]
+
+  knn:
+    complexity: 4
+    fixed: {}
+    search_space:
+      n_neighbors: [15, 31, 61]
+      weights: [uniform, distance]
+
+  decision_tree:
+    complexity: 5
+    fixed: {}
+    search_space:
+      max_depth: [3, 5, 8, 12]
+      min_samples_leaf: [10, 50, 100]
+      criterion: [gini, entropy]
+
+  adaboost:
+    complexity: 6
+    fixed: {}
+    search_space:
+      n_estimators: [100, 300]
+      learning_rate: [0.1, 0.5, 1.0]
+
+  random_forest:
+    complexity: 7
+    fixed:
+      n_jobs: 2
+
+    # Simpler preprocessing selected from the ablation study
+    preprocessing_overrides:
+      indicators: false
+      burden_flag: false
+      renter_interaction: false
+
+    search_space:
+      n_estimators: [300]
+      max_depth: [8, 12, null]
+      min_samples_leaf: [1, 5, 20]
+      max_features: [sqrt, 0.5]
+
+# Interpretable benchmark
+interpretable_model: logistic_regression
+
+# Hypothetical business cost assumptions
+costs:
+  fn_to_fp_ratio: 5
+  sensitivity_ratios: [1, 2, 3, 5, 10, 20]
+  loss_given_default: 0.6
+  margin_years: 1.0
+
+# Evaluation configuration
+evaluation:
+  bootstrap_resamples: 500
+  permutation_repeats: 5
+  age_bands: [0, 23, 26, 30, 200]
